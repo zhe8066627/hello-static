@@ -1,0 +1,16 @@
+name: CI
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Slow step (intentional, gives Groundbox something to speed up)
+        run: sleep 120
+      - name: Say hello
+        run: echo "Hello from hello-static CI"
+      - name: List files
+        run: ls -la
